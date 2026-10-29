@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Travel Planner Lite</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f0f5fa;
+      color: #203047;
+    }
+
+    header {
+      background: #123456;
+      color: white;
+      text-align: center;
+      padding: 35px 15px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 34px;
+    }
+
+    header p {
+      color: #d7e8f7;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 5px 20px #00000015;
+      margin-bottom: 25px;
+    }
+
+    h2 {
+      color: #123456;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 16px;
+      margin-bottom: 7px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccd5df;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 25px;
+      background: #0077cc;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #005fa3;
+    }
+
+    button:disabled {
+      background: #8da5b9;
+      cursor: wait;
+    }
+
+    #results {
+      display: none;
+      white-space: pre-wrap;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #68798a;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>✈️ AI Travel Planner Lite</h1>
+  <p>Your personal AI-powered travel assistant</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Plan Your Next Adventure 🌎</h2>
+    <p>Enter your travel details and let AI create
+       your personalized itinerary.</p>
+
+    <form id="travelForm">
+
+      <label for="destination">Destination</label>
+      <input
+        type="text"
+        id="destination"
+        placeholder="Example: Tokyo, Japan"
+        required
+      >
+
+      <label for="days">Number of Days</label>
+      <input
+        type="number"
+        id="days"
+        min="1"
+        max="14"
+        placeholder="Example: 5"
+        required
+      >
+
+      <label for="budget">Total Budget ($)</label>
+      <input
+        type="number"
+        id="budget"
+        min="1"
+        placeholder="Example: 800"
+        required
+      >
+
+      <label for="style">Travel Style</label>
+      <select id="style">
+        <option value="Adventure">Adventure</option>
+        <option value="Relaxation">Relaxation</option>
+        <option value="Nightlife">Nightlife</option>
+        <option value="Sightseeing">Sightseeing</option>
+        <option value="Food and Culture">Food and Culture</option>
+        <option value="Mix of Everything">Mix of Everything</option>
+      </select>
+
+      <button type="submit" id="generateBtn">
+        ✨ Generate My AI Travel Plan
+      </button>
+
+    </form>
+  </div>
+
+  <div class="card" id="results">
+    <h2>🗺️ Your Personalized Itinerary</h2>
+    <div id="itinerary"></div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Created by Michael Castrillon | TECH 1505</p>
+  <p>Powered by Artificial Intelligence</p>
+</footer>
+
+<script>
+  const form = document.getElementById("travelForm");
+  const button = document.getElementById("generateBtn");
+  const results = document.getElementById("results");
+  const itinerary = document.getElementById("itinerary");
+
+  form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const destination =
+      document.getElementById("destination").value;
+
+    const days =
+      document.getElementById("days").value;
+
+    const budget =
+      document.getElementById("budget").value;
+
+    const style =
+      document.getElementById("style").value;
+
+    button.disabled = true;
+    button.textContent = "Generating your trip...";
+    results.style.display = "block";
+    itinerary.textContent = "AI is planning your adventure...";
+
+    try {
+      const response = await fetch("/api/plan", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          destination,
+          days: Number(days),
+          budget: Number(budget),
+          style
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Something went wrong.");
+      }
+
+      itinerary.textContent = data.itinerary;
+
+    } catch (error) {
+      itinerary.textContent =
+        "Unable to generate your trip: " + error.message;
+    } finally {
+      button.disabled = false;
+      button.textContent = "✨ Generate My AI Travel Plan";
+    }
+  });
+</script>
+
+</body>
+</html>
