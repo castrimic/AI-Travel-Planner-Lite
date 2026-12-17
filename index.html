@@ -2,236 +2,201 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Travel Planner Lite</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f0f5fa;
-      color: #203047;
-    }
-
-    header {
-      background: #123456;
-      color: white;
-      text-align: center;
-      padding: 35px 15px;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 34px;
-    }
-
-    header p {
-      color: #d7e8f7;
-    }
-
-    .container {
-      max-width: 850px;
-      margin: 30px auto;
-      padding: 20px;
-    }
-
-    .card {
-      background: white;
-      padding: 30px;
-      border-radius: 14px;
-      box-shadow: 0 5px 20px #00000015;
-      margin-bottom: 25px;
-    }
-
-    h2 {
-      color: #123456;
-    }
-
-    label {
-      display: block;
-      font-weight: bold;
-      margin-top: 16px;
-      margin-bottom: 7px;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #ccd5df;
-      border-radius: 7px;
-      font-size: 16px;
-    }
-
-    button {
-      width: 100%;
-      padding: 15px;
-      margin-top: 25px;
-      background: #0077cc;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 17px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: #005fa3;
-    }
-
-    button:disabled {
-      background: #8da5b9;
-      cursor: wait;
-    }
-
-    #results {
-      display: none;
-      white-space: pre-wrap;
-      line-height: 1.8;
-      overflow-wrap: anywhere;
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px;
-      color: #68798a;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Travel Planner Lite</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f5f7fc;color:#17223b}
+header{background:#101c3b;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:21px;font-weight:800}
+header span{font-size:13px;color:#c8d5ff}
+.hero{background:linear-gradient(125deg,#101c3b,#3949ab,#7161e8);color:white;padding:65px 20px;text-align:center}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px}
+.hero p{font-size:17px;color:#e7eaff;max-width:600px;margin:auto;line-height:1.6}
+.tag{display:inline-block;background:#ffffff25;border:1px solid #ffffff45;padding:8px 15px;border-radius:30px;font-size:12px;margin-bottom:20px}
+.container{max-width:1050px;margin:-35px auto 50px;padding:0 18px;position:relative}
+.card{background:white;padding:30px;border-radius:20px;box-shadow:0 12px 40px #14204a15;margin-bottom:25px}
+h2{margin:0 0 8px;font-size:23px}
+.subtitle{color:#718096;margin:0 0 25px;font-size:14px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:9px}
+input,select{width:100%;padding:15px;border:1px solid #dce2ef;border-radius:12px;background:#fbfcff;color:#17223b;font-size:15px}
+input:focus,select:focus{outline:2px solid #7867f3;border-color:transparent}
+button{background:linear-gradient(100deg,#4c5ee9,#8261e9);color:white;border:0;padding:17px 25px;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:23px}
+button:hover{filter:brightness(1.07)}
+button:disabled{opacity:.65;cursor:wait}
+.weather{background:#edf2ff;border:1px solid #dce5ff;padding:20px;border-radius:14px;margin-top:20px;display:none}
+.weather h3{margin:0 0 10px}
+.result{white-space:pre-wrap;line-height:1.85;color:#293755;font-size:15px;overflow-wrap:anywhere}
+.result-card{display:none;border-top:5px solid #7867f3}
+.result-card h2{margin-bottom:20px}
+footer{text-align:center;color:#8390a5;font-size:13px;padding:25px}
+@media(max-width:650px){.form-grid{grid-template-columns:1fr}.card{padding:22px}.hero{padding:48px 18px}}
+</style>
 </head>
-
 <body>
 
 <header>
-  <h1>✈️ AI Travel Planner Lite</h1>
-  <p>Your personal AI-powered travel assistant</p>
+<div class="logo">✈️ AI Travel Planner Lite</div>
+<span>Smart Trips • Personalized Plans</span>
 </header>
 
-<div class="container">
+<section class="hero">
+<div class="tag">✨ POWERED BY ARTIFICIAL INTELLIGENCE</div>
+<h1>Your Next Adventure Starts Here</h1>
+<p>Plan smarter, travel better. Generate your personalized itinerary in seconds using AI.</p>
+</section>
 
-  <div class="card">
-    <h2>Plan Your Next Adventure 🌎</h2>
-    <p>Enter your travel details and let AI create
-       your personalized itinerary.</p>
+<main class="container">
 
-    <form id="travelForm">
+<section class="card">
+<h2>🌍 Plan Your Perfect Trip</h2>
+<p class="subtitle">Tell us about your trip and let AI handle the planning.</p>
 
-      <label for="destination">Destination</label>
-      <input
-        type="text"
-        id="destination"
-        placeholder="Example: Tokyo, Japan"
-        required
-      >
-
-      <label for="days">Number of Days</label>
-      <input
-        type="number"
-        id="days"
-        min="1"
-        max="14"
-        placeholder="Example: 5"
-        required
-      >
-
-      <label for="budget">Total Budget ($)</label>
-      <input
-        type="number"
-        id="budget"
-        min="1"
-        placeholder="Example: 800"
-        required
-      >
-
-      <label for="style">Travel Style</label>
-      <select id="style">
-        <option value="Adventure">Adventure</option>
-        <option value="Relaxation">Relaxation</option>
-        <option value="Nightlife">Nightlife</option>
-        <option value="Sightseeing">Sightseeing</option>
-        <option value="Food and Culture">Food and Culture</option>
-        <option value="Mix of Everything">Mix of Everything</option>
-      </select>
-
-      <button type="submit" id="generateBtn">
-        ✨ Generate My AI Travel Plan
-      </button>
-
-    </form>
-  </div>
-
-  <div class="card" id="results">
-    <h2>🗺️ Your Personalized Itinerary</h2>
-    <div id="itinerary"></div>
-  </div>
-
+<form id="travelForm">
+<div class="form-grid">
+<div>
+<label for="destination">📍 Destination</label>
+<input id="destination" placeholder="e.g. Tokyo, Japan" required maxlength="100">
 </div>
 
-<footer>
-  <p>Created by Michael Castrillon | TECH 1505</p>
-  <p>Powered by Artificial Intelligence</p>
-</footer>
+<div>
+<label for="days">📅 Number of Days</label>
+<input id="days" type="number" min="1" max="14" value="4" required>
+</div>
+
+<div>
+<label for="budget">💵 Total Budget (USD)</label>
+<input id="budget" type="number" min="1" max="100000" value="800" required>
+</div>
+
+<div>
+<label for="style">🎯 Purpose of Travel</label>
+<select id="style">
+<option value="Mix of Everything">Mix of Everything</option>
+<option value="Sightseeing">Sightseeing</option>
+<option value="Adventure">Adventure</option>
+<option value="Relaxation">Relaxation</option>
+<option value="Nightlife">Nightlife</option>
+<option value="Family Vacation">Family Vacation</option>
+<option value="Business">💼 Business Travel</option>
+</select>
+</div>
+</div>
+
+<button type="submit" id="generate">✨ Generate My AI Travel Plan</button>
+</form>
+
+<div id="weather" class="weather" aria-live="polite"></div>
+</section>
+
+<section id="resultCard" class="card result-card">
+<h2>🗺️ Your Personalized Itinerary</h2>
+<div id="result" class="result" aria-live="polite"></div>
+</section>
+
+</main>
+
+<footer>AI Travel Planner Lite • Created by Michael Castrillon</footer>
 
 <script>
-  const form = document.getElementById("travelForm");
-  const button = document.getElementById("generateBtn");
-  const results = document.getElementById("results");
-  const itinerary = document.getElementById("itinerary");
+const form = document.getElementById("travelForm");
+const button = document.getElementById("generate");
+const resultCard = document.getElementById("resultCard");
+const result = document.getElementById("result");
+const weatherBox = document.getElementById("weather");
 
-  form.addEventListener("submit", async function(event) {
-    event.preventDefault();
+async function showWeather(destination) {
+  weatherBox.style.display = "block";
+  weatherBox.textContent = "🌤️ Checking current weather...";
 
-    const destination =
-      document.getElementById("destination").value;
+  try {
+    const city = destination.split(",")[0].trim();
+    const geoURL =
+      "https://geocoding-api.open-meteo.com/v1/search?name=" +
+      encodeURIComponent(city) + "&count=1&language=en&format=json";
 
-    const days =
-      document.getElementById("days").value;
+    const geoResponse = await fetch(geoURL);
+    if (!geoResponse.ok) throw Error("Location lookup failed");
+    const geo = await geoResponse.json();
+    if (!geo.results?.length) throw Error("Location not found");
 
-    const budget =
-      document.getElementById("budget").value;
+    const place = geo.results[0];
+    const weatherURL =
+      "https://api.open-meteo.com/v1/forecast?latitude=" +
+      place.latitude + "&longitude=" + place.longitude +
+      "&current=temperature_2m,weather_code,wind_speed_10m" +
+      "&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto";
 
-    const style =
-      document.getElementById("style").value;
+    const response = await fetch(weatherURL);
+    if (!response.ok) throw Error("Weather unavailable");
+    const data = await response.json();
+    const current = data.current;
 
-    button.disabled = true;
-    button.textContent = "Generating your trip...";
-    results.style.display = "block";
-    itinerary.textContent = "AI is planning your adventure...";
+    const code = current.weather_code;
+    const condition = code === 0 ? "Clear sky" :
+      [1,2,3].includes(code) ? "Cloudy or partly cloudy" :
+      [45,48].includes(code) ? "Foggy" :
+      [51,53,55,61,63,65,80,81,82].includes(code) ? "Rainy" :
+      [71,73,75,85,86].includes(code) ? "Snowy" :
+      [95,96,99].includes(code) ? "Thunderstorms" : "Variable conditions";
 
-    try {
-      const response = await fetch("/api/plan", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          destination,
-          days: Number(days),
-          budget: Number(budget),
-          style
-        })
-      });
+    weatherBox.replaceChildren();
+    const heading = document.createElement("h3");
+    heading.textContent = "🌤️ Current Weather in " + place.name;
+    const details = document.createElement("p");
+    details.textContent =
+      `${Math.round(current.temperature_2m)}°F • ${condition} • Wind ${Math.round(current.wind_speed_10m)} mph`;
+    const note = document.createElement("small");
+    note.textContent =
+      "Updated weather-model conditions from Open-Meteo. Not necessarily the weather on your travel dates.";
+    weatherBox.append(heading, details, note);
+  } catch (error) {
+    weatherBox.textContent =
+      "Live weather isn't available for this destination right now.";
+  }
+}
 
-      const data = await response.json();
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
 
-      if (!response.ok) {
-        throw new Error(data.error || "Something went wrong.");
-      }
+  const destination = document.getElementById("destination").value.trim();
+  const days = Number(document.getElementById("days").value);
+  const budget = Number(document.getElementById("budget").value);
+  const style = document.getElementById("style").value;
 
-      itinerary.textContent = data.itinerary;
+  if (!destination || !Number.isInteger(days) || days < 1 ||
+      days > 14 || !Number.isFinite(budget) || budget <= 0) {
+    alert("Please enter valid travel details.");
+    return;
+  }
 
-    } catch (error) {
-      itinerary.textContent =
-        "Unable to generate your trip: " + error.message;
-    } finally {
-      button.disabled = false;
-      button.textContent = "✨ Generate My AI Travel Plan";
-    }
-  });
+  button.disabled = true;
+  button.textContent = "✨ AI is planning your trip...";
+  resultCard.style.display = "block";
+  result.textContent = "Creating your personalized travel itinerary...";
+
+  showWeather(destination);
+
+  try {
+    const response = await fetch("/api/plan", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({destination, days, budget, style})
+    });
+
+    const data = await response.json();
+    if (!response.ok) throw Error(data.error || "Request failed");
+
+    result.textContent = data.itinerary || "No itinerary was returned.";
+  } catch (error) {
+    result.textContent = "Unable to generate itinerary: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "✨ Generate My AI Travel Plan";
+  }
+});
 </script>
 
 </body>
